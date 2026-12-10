@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221248-476B-InclusionAtEveryApproximationLevel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each product cone $K$ specified below, does\n$$\n\\mathcal K_{\\mathrm{ZVP},r}(K)\\subseteq \\mathcal K_{\\mathrm{NN},r}(K)\n$$\nhold for every $r\\in\\mathbb N$?",
+          "title": "Inclusion of the ZVP and NN cones at every approximation level",
+          "value": "A general inclusion would identify the relative strength of the two copositive inner approximations at every common level on both product families."
+        },
+        "zh": {
+          "statement": "对于下文指定的每一个直积锥 $K$，是否对所有 $r\\in\\mathbb N$ 都有\n$$\n\\mathcal K_{\\mathrm{ZVP},r}(K)\\subseteq \\mathcal K_{\\mathrm{NN},r}(K)?\n$$",
+          "title": "ZVP 型与 NN 型锥在各近似层级的包含关系",
+          "value": "一般层级的包含关系可以确定这两种共正锥内近似在两类直积锥上每一对应层级的相对强弱。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mitsuhiro Nishijima",
+          "Kazuhide Nakata"
+        ],
+        "locator": "Section 6, page 27, paragraph beginning ‘As noted in Section 1’.",
+        "path": "README.md",
+        "prior_credit": "The ZVP hierarchy is due to Zuluaga, Vera and Peña. The NN hierarchy comes from earlier work of Nishijima and Nakata. Nishijima and Nakata prove the zeroth-level inclusions in Lemmas 4.8 and 4.16 and pose the general-level question in Section 6.",
+        "revision": "ec1323e492e8c0856945fb3418273e98e28c01fa",
+        "sha256": "f45f0a0e1d561bb7439b13b3e5cdd92e82004675b5007682bc4e744c4c1b95f8"
+      },
+      "state": "preparing",
+      "target_digest": "768d92233dbc459ff93836e46821b9163595d0616b137cf5fb490a69b1ddaee7"
+    }
+  }
 }
