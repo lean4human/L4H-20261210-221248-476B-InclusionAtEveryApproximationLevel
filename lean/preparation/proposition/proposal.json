@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each product cone $K$ specified below, does\n$$\n\\mathcal K_{\\mathrm{ZVP},r}(K)\\subseteq \\mathcal K_{\\mathrm{NN},r}(K)\n$$\nhold for every $r\\in\\mathbb N$?",
+      "id": "same-level-inclusion",
+      "lean_fragment": "      ∀ (r : ℕ) (A : Matrix I I ℝ), (∀ i j, A i j = A j i) →\n        (∃ (count : ℕ) (length : Fin count → ℕ)\n            (index : (s : Fin count) → Fin (length s) → G)\n            (halfDegree : Fin count → ℕ) (factor : Fin count → (I → ℝ) → ℝ),\n          (∀ s, 2 * halfDegree s +\n            Finset.univ.sum (fun j => degree (index s j)) = r + 2) ∧\n          (∀ s, homogeneous (halfDegree s) (factor s)) ∧\n          (∀ x, weight x ^ r * quadratic A x =\n            Finset.univ.sum (fun s => factor s x ^ 2 *\n              Finset.univ.prod (fun j => generator (index s j) x)))) →\n        ∃ (count : ℕ) (factor : Fin count → (I → ℝ) → ℝ),\n          (∀ s, homogeneous (r + 2) (factor s)) ∧\n          ∀ x, (Finset.univ.sum (fun i => x i ^ 2)) ^ r *\n              quadratic A (jordanSquare x) =\n            Finset.univ.sum (fun s => factor s x ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\mathbb N=\\{0,1,2,\\ldots\\}$. Take either of the following cone families, with $p,b,k_h,m_h\\in\\mathbb N$ and positive total ambient dimension $n$. Here $\\mathbb S^m$ is the space of real symmetric matrices, $\\mathbb S_+^m$ is its positive semidefinite cone, and $\\operatorname{svec}$ lists the upper triangle with off-diagonal entries multiplied by $\\sqrt 2$.\n\n$$\n\\begin{aligned}\nK&=\\mathbb R_+^p\\times\\prod_{h=1}^b L^{k_h+1},\n&L^{k+1}&=\\{(t,z)\\in\\mathbb R\\times\\mathbb R^k:t\\ge\\|z\\|_2\\},\\\\\nK&=\\mathbb R_+^p\\times\\prod_{h=1}^b\\operatorname{svec}(\\mathbb S_+^{m_h}).\n\\end{aligned}\n$$",
+      "id": "product-dimensions-and-coordinates",
+      "lean_fragment": "      0 < p + Finset.univ.sum size → compare I G weight degree generator jordanSquare\n    (∀ (p blocks : ℕ) (spatial : Fin blocks → ℕ), lorentz p blocks spatial) ∧\n    (∀ (p blocks : ℕ) (size : Fin blocks → ℕ), semidefinite p blocks size)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $u=(u_1,\\ldots,u_p)$ for the orthant coordinates. The ZVP generator list $\\phi_1,\\ldots,\\phi_q$ for the first family, in coordinates $x=(u,(t_h,z_h)_{h=1}^b)$, is\n\n$$\nu_i\\ (1\\le i\\le p),\\qquad\nt_h,\\quad t_h^2-\\|z_h\\|_2^2\\ (1\\le h\\le b),\\qquad\n\\ell(x)=\\sum_{i=1}^p u_i+\\sum_{h=1}^b t_h .\n$$",
+      "id": "lorentz-generators",
+      "lean_fragment": "    let lorentz (p blocks : ℕ) (spatial : Fin blocks → ℕ) : Prop :=\n      let I := Fin p ⊕ (Σ h : Fin blocks, Unit ⊕ Fin (spatial h))\n      let G := Unit ⊕ ((Fin p ⊕ Fin blocks) ⊕ Fin blocks)\n      let time (x : I → ℝ) (h : Fin blocks) : ℝ := x (.inr ⟨h, .inl ()⟩)\n      let tail (x : I → ℝ) (h : Fin blocks) (j : Fin (spatial h)) : ℝ :=\n        x (.inr ⟨h, .inr j⟩)\n      let linear (x : I → ℝ) (i : Fin p ⊕ Fin blocks) : ℝ :=\n        match i with\n        | .inl i => x (.inl i)\n        | .inr h => time x h\n      let weight (x : I → ℝ) : ℝ := Finset.univ.sum (linear x)\n      let degree (g : G) : ℕ :=\n        match g with\n        | .inl _ => 1\n        | .inr (.inl _) => 1\n        | .inr (.inr _) => 2\n      let generator (g : G) (x : I → ℝ) : ℝ :=\n        match g with\n        | .inl _ => weight x\n        | .inr (.inl i) => linear x i\n        | .inr (.inr h) =>\n          time x h ^ 2 - Finset.univ.sum (fun j => tail x h j ^ 2)\n      let jordanSquare (x : I → ℝ) (i : I) : ℝ :=\n        match i with\n        | .inl i => x (.inl i) ^ 2\n        | .inr ⟨h, .inl _⟩ =>\n          time x h ^ 2 + Finset.univ.sum (fun j => tail x h j ^ 2)\n        | .inr ⟨h, .inr j⟩ => 2 * time x h * tail x h j\n      0 < p + blocks → compare I G weight degree generator jordanSquare",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the second family, in coordinates $x=(u,(\\operatorname{svec}(X_h))_{h=1}^b)$, the list is\n\n$$\nu_i\\ (1\\le i\\le p),\\qquad\n\\det X_h[S,S]\\ (1\\le h\\le b,\\ S\\subseteq\\{1,\\ldots,m_h\\}),\\qquad\n\\ell(x)=\\sum_{i=1}^p u_i+\\sum_{h=1}^b\\operatorname{tr}(X_h).\n$$\n\nHere $X_h[S,S]$ is the principal submatrix on $S$, with the empty determinant equal to $1$. In both lists the linear polynomial $\\ell(x)=e^\\top x$ uses the Jordan identity $e$ for the product and is itself among the generators.",
+      "id": "semidefinite-generators",
+      "lean_fragment": "    let semidefinite (p blocks : ℕ) (size : Fin blocks → ℕ) : Prop :=\n      let Upper (h : Fin blocks) :=\n        {ij : Fin (size h) × Fin (size h) // ij.1 ≤ ij.2}\n      let I := Fin p ⊕ (Σ h : Fin blocks, Upper h)\n      let G := Unit ⊕ (Fin p ⊕ (Σ h : Fin blocks, Finset (Fin (size h))))\n      let entry (x : I → ℝ) (h : Fin blocks) (i j : Fin (size h)) : ℝ :=\n        if hij : i ≤ j then\n          let v := x (.inr ⟨h, ⟨(i, j), hij⟩⟩)\n          if i = j then v else v / Real.sqrt 2\n        else\n          x (.inr ⟨h, ⟨(j, i), le_of_lt (lt_of_not_ge hij)⟩⟩) / Real.sqrt 2\n      let weight (x : I → ℝ) : ℝ :=\n        (Finset.univ.sum (fun i : Fin p => x (.inl i))) +\n          Finset.univ.sum (fun h : Fin blocks =>\n            Finset.univ.sum (fun i : Fin (size h) => entry x h i i))\n      let degree (g : G) : ℕ :=\n        match g with\n        | .inl _ => 1\n        | .inr (.inl _) => 1\n        | .inr (.inr ⟨_, indices⟩) => indices.card\n      let generator (g : G) (x : I → ℝ) : ℝ :=\n        match g with\n        | .inl _ => weight x\n        | .inr (.inl i) => x (.inl i)\n        | .inr (.inr ⟨h, indices⟩) =>\n          Matrix.det (fun i j : {i : Fin (size h) // i ∈ indices} =>\n            entry x h i.val j.val)\n      let jordanSquare (x : I → ℝ) (i : I) : ℝ :=\n        match i with\n        | .inl i => x (.inl i) ^ 2\n        | .inr ⟨h, ij⟩ =>\n          let i := ij.val.1\n          let j := ij.val.2\n          let v := Finset.univ.sum (fun k => entry x h i k * entry x h k j)\n          if i = j then v else Real.sqrt 2 * v\n      0 < p + Finset.univ.sum size → compare I G weight degree generator jordanSquare",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $H^{n,d}$ be the space of real homogeneous polynomials of degree $d$ in $n$ variables, and let $d_i$ be the degree of $\\phi_i$. Generator indices may repeat and the empty product is $1$. Define\n\n$$\n\\begin{aligned}\n\\mathcal E_m\n&=\\operatorname{conv}\\left\\{\n  \\psi^2\\prod_{j=1}^{k}\\phi_{i_j}:\n  \\begin{array}{l}\n    k\\in\\mathbb N,\\quad i_j\\in\\{1,\\ldots,q\\},\\\\\n    d\\in\\mathbb N,\\quad 2d+\\sum_{j=1}^k d_{i_j}=m,\\quad\n    \\psi\\in H^{n,d}\n  \\end{array}\\right\\},\\\\\n\\mathcal K_{\\mathrm{ZVP},r}(K)\n&=\\{A\\in\\mathbb S^n:\\ell(x)^r x^\\top Ax\\in\\mathcal E_{r+2}\\}.\n\\end{aligned}\n$$",
+      "id": "zvp-certificate",
+      "lean_fragment": "      let homogeneous (d : ℕ) (f : (I → ℝ) → ℝ) : Prop :=\n        ∃ (support : Finset (I → ℕ)) (coefficient : (I → ℕ) → ℝ),\n          (∀ α ∈ support, Finset.univ.sum α = d) ∧\n          ∀ x, f x = support.sum (fun α =>\n            coefficient α * Finset.univ.prod (fun i => x i ^ α i))\n      let quadratic (A : Matrix I I ℝ) (x : I → ℝ) : ℝ :=\n        Finset.univ.sum (fun i => Finset.univ.sum (fun j => x i * A i j * x j))\n      ∀ (r : ℕ) (A : Matrix I I ℝ), (∀ i j, A i j = A j i) →\n        (∃ (count : ℕ) (length : Fin count → ℕ)\n            (index : (s : Fin count) → Fin (length s) → G)\n            (halfDegree : Fin count → ℕ) (factor : Fin count → (I → ℝ) → ℝ),\n          (∀ s, 2 * halfDegree s +\n            Finset.univ.sum (fun j => degree (index s j)) = r + 2) ∧\n          (∀ s, homogeneous (halfDegree s) (factor s)) ∧\n          (∀ x, weight x ^ r * quadratic A x =\n            Finset.univ.sum (fun s => factor s x ^ 2 *\n              Finset.univ.prod (fun j => generator (index s j) x)))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $Q(x)=x\\circ x$ be the Jordan square. It acts by $u_i\\mapsto u_i^2$ on the orthant, $(t_h,z_h)\\mapsto(t_h^2+\\|z_h\\|_2^2,2t_hz_h)$ on a second-order block, and $\\operatorname{svec}(X_h)\\mapsto\\operatorname{svec}(X_h^2)$ on a matrix block. Define\n\n$$\n\\begin{aligned}\n\\Sigma^{n,2d}&=\\operatorname{conv}\\{\\theta^2:\\theta\\in H^{n,d}\\},\\\\\n\\mathcal K_{\\mathrm{NN},r}(K)\n&=\\left\\{A\\in\\mathbb S^n:\n  (x^\\top x)^r Q(x)^\\top A Q(x)\\in\\Sigma^{n,2(r+2)}\\right\\}.\n\\end{aligned}\n$$",
+      "id": "nn-certificate",
+      "lean_fragment": "        ∃ (count : ℕ) (factor : Fin count → (I → ℝ) → ℝ),\n          (∀ s, homogeneous (r + 2) (factor s)) ∧\n          ∀ x, (Finset.univ.sum (fun i => x i ^ 2)) ^ r *\n              quadratic A (jordanSquare x) =\n            Finset.univ.sum (fun s => factor s x ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ec1323e492e8c0856945fb3418273e98e28c01fa",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states that every real symmetric matrix with a ZVP certificate has an NN sum-of-squares certificate at the same level. It covers both product families and every nonnegative integer level.",
+      "credit": "Mitsuhiro Nishijima and Kazuhide Nakata ask the general-level question and prove the two zeroth-level inclusions in their comparison paper. The ZVP hierarchy is due to Zuluaga, Vera and Peña. Nishijima and Nakata developed the NN hierarchy in their earlier work.",
+      "motivation": "Comparing the two inner approximations of the copositive cone at every common level would determine their relative strength on products with second-order or positive semidefinite blocks.",
+      "statement": "For each product cone $K$ specified below, does\n$$\n\\mathcal K_{\\mathrm{ZVP},r}(K)\\subseteq \\mathcal K_{\\mathrm{NN},r}(K)\n$$\nhold for every $r\\in\\mathbb N$?",
+      "title": "Inclusion of the ZVP and NN cones at every approximation level"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述每个具有 ZVP 证书的实对称矩阵在同一层级也有 NN 平方和证书，覆盖两类直积锥及包括零在内的全部层级。",
+      "credit": "Mitsuhiro Nishijima 与 Kazuhide Nakata 在原论文中提出一般层级的包含问题，并证明两类直积在零阶的包含。ZVP 型层级由 Zuluaga、Vera 和 Peña 提出，NN 型层级源于 Nishijima 与 Nakata 的早期工作。",
+      "motivation": "比较这两种共正锥内近似在各对应层级的包含关系，可以确定它们在带二阶锥块或半正定锥块的直积锥上的相对强弱。",
+      "statement": "对于下文指定的每一个直积锥 $K$，是否对所有 $r\\in\\mathbb N$ 都有\n$$\n\\mathcal K_{\\mathrm{ZVP},r}(K)\\subseteq \\mathcal K_{\\mathrm{NN},r}(K)?\n$$",
+      "title": "ZVP 型与 NN 型锥在各近似层级的包含关系"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221248-476B-InclusionAtEveryApproximationLevel",
+  "review_scope": {
+    "boundary_cases": "Level zero, empty products, repeated generators, one-dimensional Lorentz blocks and empty minors are included. Zero-size matrix blocks contribute only a constant generator, and positive ambient dimension ensures a nonzero identity weight.",
+    "correspondence": {
+      "conclusion": "For the same product, level and matrix, require an NN homogeneous sum-of-squares certificate, giving inclusion from the ZVP inner approximation into the NN inner approximation.",
+      "correspondence": "Lean identifies real polynomial functions by equality on their full coordinate space. Finite sums and the source convex hulls agree by rescaling real square factors, including for the zero certificate.",
+      "definitions": "The two product coordinate models, fixed generators, identity weight, homogeneous certificates and Jordan squares specialize Theorems 3.1 and 3.5 to the representations used in Section 4.",
+      "hypotheses": "Quantify both product families at positive total ambient dimension, every nonnegative level and every symmetric real matrix. Assume a ZVP certificate at the chosen level.",
+      "reviewer": "site-review-9Tjwi5dLuGq07PIDH1nt07mNnAiYqOR3YO3l_nh7bKs",
+      "scope": "The target formalizes the weak inclusion component asked about in Section 6. The preceding strictness at level zero has further dimension conditions. The NN and BD dual-cone comparison is Conjecture 5.1.",
+      "source_statement": "The second paragraph of Section 6 on page 27 of the fixed arXiv version asks whether the inclusion from the zeroth-level comparison also holds at a general level."
+    },
+    "dependencies": "The paper dependencies are Section 2, Theorems 3.1 and 3.5, equations (4.1) and (4.7), and Lemmas 4.8 and 4.16. The frozen Lean file imports Mathlib and defines one closed proposition.",
+    "domains": "Both branches use finite real coordinate spaces with symmetric matrices indexed by the ambient coordinates. The first uses orthant and Lorentz coordinates and the second uses orthant and isometric symmetric-matrix coordinates.",
+    "nonvacuity": "Both product families admit positive-dimensional instances. At each level in every permitted product the outer product of the Jordan identity with itself satisfies the ZVP hypothesis by repeating the weight generator.",
+    "preparer": "site-publication-ec1323e492e8c0856945fb3418273e98e28c01fa",
+    "reviewer": "site-review-9Tjwi5dLuGq07PIDH1nt07mNnAiYqOR3YO3l_nh7bKs",
+    "source_sha256": "f45f0a0e1d561bb7439b13b3e5cdd92e82004675b5007682bc4e744c4c1b95f8",
+    "target_digest": "768d92233dbc459ff93836e46821b9163595d0616b137cf5fb490a69b1ddaee7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mitsuhiro Nishijima",
+      "Kazuhide Nakata"
+    ],
+    "locator": "Section 6, page 27, paragraph beginning ‘As noted in Section 1’.",
+    "path": "README.md",
+    "prior_credit": "The ZVP hierarchy is due to Zuluaga, Vera and Peña. The NN hierarchy comes from earlier work of Nishijima and Nakata. Nishijima and Nakata prove the zeroth-level inclusions in Lemmas 4.8 and 4.16 and pose the general-level question in Section 6.",
+    "revision": "ec1323e492e8c0856945fb3418273e98e28c01fa",
+    "sha256": "f45f0a0e1d561bb7439b13b3e5cdd92e82004675b5007682bc4e744c4c1b95f8"
+  },
+  "source_digest": "f45f0a0e1d561bb7439b13b3e5cdd92e82004675b5007682bc4e744c4c1b95f8",
+  "sources": {
+    "README.md": {
+      "sha256": "f45f0a0e1d561bb7439b13b3e5cdd92e82004675b5007682bc4e744c4c1b95f8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let compare (I : Type) [Fintype I] (G : Type)\n        (weight : (I → ℝ) → ℝ) (degree : G → ℕ)\n        (generator : G → (I → ℝ) → ℝ)\n        (jordanSquare : (I → ℝ) → I → ℝ) : Prop :=\n      let homogeneous (d : ℕ) (f : (I → ℝ) → ℝ) : Prop :=\n        ∃ (support : Finset (I → ℕ)) (coefficient : (I → ℕ) → ℝ),\n          (∀ α ∈ support, Finset.univ.sum α = d) ∧\n          ∀ x, f x = support.sum (fun α =>\n            coefficient α * Finset.univ.prod (fun i => x i ^ α i))\n      let quadratic (A : Matrix I I ℝ) (x : I → ℝ) : ℝ :=\n        Finset.univ.sum (fun i => Finset.univ.sum (fun j => x i * A i j * x j))\n      ∀ (r : ℕ) (A : Matrix I I ℝ), (∀ i j, A i j = A j i) →\n        (∃ (count : ℕ) (length : Fin count → ℕ)\n            (index : (s : Fin count) → Fin (length s) → G)\n            (halfDegree : Fin count → ℕ) (factor : Fin count → (I → ℝ) → ℝ),\n          (∀ s, 2 * halfDegree s +\n            Finset.univ.sum (fun j => degree (index s j)) = r + 2) ∧\n          (∀ s, homogeneous (halfDegree s) (factor s)) ∧\n          (∀ x, weight x ^ r * quadratic A x =\n            Finset.univ.sum (fun s => factor s x ^ 2 *\n              Finset.univ.prod (fun j => generator (index s j) x)))) →\n        ∃ (count : ℕ) (factor : Fin count → (I → ℝ) → ℝ),\n          (∀ s, homogeneous (r + 2) (factor s)) ∧\n          ∀ x, (Finset.univ.sum (fun i => x i ^ 2)) ^ r *\n              quadratic A (jordanSquare x) =\n            Finset.univ.sum (fun s => factor s x ^ 2)\n    let lorentz (p blocks : ℕ) (spatial : Fin blocks → ℕ) : Prop :=\n      let I := Fin p ⊕ (Σ h : Fin blocks, Unit ⊕ Fin (spatial h))\n      let G := Unit ⊕ ((Fin p ⊕ Fin blocks) ⊕ Fin blocks)\n      let time (x : I → ℝ) (h : Fin blocks) : ℝ := x (.inr ⟨h, .inl ()⟩)\n      let tail (x : I → ℝ) (h : Fin blocks) (j : Fin (spatial h)) : ℝ :=\n        x (.inr ⟨h, .inr j⟩)\n      let linear (x : I → ℝ) (i : Fin p ⊕ Fin blocks) : ℝ :=\n        match i with\n        | .inl i => x (.inl i)\n        | .inr h => time x h\n      let weight (x : I → ℝ) : ℝ := Finset.univ.sum (linear x)\n      let degree (g : G) : ℕ :=\n        match g with\n        | .inl _ => 1\n        | .inr (.inl _) => 1\n        | .inr (.inr _) => 2\n      let generator (g : G) (x : I → ℝ) : ℝ :=\n        match g with\n        | .inl _ => weight x\n        | .inr (.inl i) => linear x i\n        | .inr (.inr h) =>\n          time x h ^ 2 - Finset.univ.sum (fun j => tail x h j ^ 2)\n      let jordanSquare (x : I → ℝ) (i : I) : ℝ :=\n        match i with\n        | .inl i => x (.inl i) ^ 2\n        | .inr ⟨h, .inl _⟩ =>\n          time x h ^ 2 + Finset.univ.sum (fun j => tail x h j ^ 2)\n        | .inr ⟨h, .inr j⟩ => 2 * time x h * tail x h j\n      0 < p + blocks → compare I G weight degree generator jordanSquare\n    let semidefinite (p blocks : ℕ) (size : Fin blocks → ℕ) : Prop :=\n      let Upper (h : Fin blocks) :=\n        {ij : Fin (size h) × Fin (size h) // ij.1 ≤ ij.2}\n      let I := Fin p ⊕ (Σ h : Fin blocks, Upper h)\n      let G := Unit ⊕ (Fin p ⊕ (Σ h : Fin blocks, Finset (Fin (size h))))\n      let entry (x : I → ℝ) (h : Fin blocks) (i j : Fin (size h)) : ℝ :=\n        if hij : i ≤ j then\n          let v := x (.inr ⟨h, ⟨(i, j), hij⟩⟩)\n          if i = j then v else v / Real.sqrt 2\n        else\n          x (.inr ⟨h, ⟨(j, i), le_of_lt (lt_of_not_ge hij)⟩⟩) / Real.sqrt 2\n      let weight (x : I → ℝ) : ℝ :=\n        (Finset.univ.sum (fun i : Fin p => x (.inl i))) +\n          Finset.univ.sum (fun h : Fin blocks =>\n            Finset.univ.sum (fun i : Fin (size h) => entry x h i i))\n      let degree (g : G) : ℕ :=\n        match g with\n        | .inl _ => 1\n        | .inr (.inl _) => 1\n        | .inr (.inr ⟨_, indices⟩) => indices.card\n      let generator (g : G) (x : I → ℝ) : ℝ :=\n        match g with\n        | .inl _ => weight x\n        | .inr (.inl i) => x (.inl i)\n        | .inr (.inr ⟨h, indices⟩) =>\n          Matrix.det (fun i j : {i : Fin (size h) // i ∈ indices} =>\n            entry x h i.val j.val)\n      let jordanSquare (x : I → ℝ) (i : I) : ℝ :=\n        match i with\n        | .inl i => x (.inl i) ^ 2\n        | .inr ⟨h, ij⟩ =>\n          let i := ij.val.1\n          let j := ij.val.2\n          let v := Finset.univ.sum (fun k => entry x h i k * entry x h k j)\n          if i = j then v else Real.sqrt 2 * v\n      0 < p + Finset.univ.sum size → compare I G weight degree generator jordanSquare\n    (∀ (p blocks : ℕ) (spatial : Fin blocks → ℕ), lorentz p blocks spatial) ∧\n    (∀ (p blocks : ℕ) (size : Fin blocks → ℕ), semidefinite p blocks size)\n",
+    "state": "preparing",
+    "target_digest": "768d92233dbc459ff93836e46821b9163595d0616b137cf5fb490a69b1ddaee7"
+  },
+  "target_id": "proposition"
+}

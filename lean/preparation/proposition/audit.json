@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The level includes zero. The source lemmas prove inclusion at zero and give additional dimensions sufficient for strictness. The frozen question asks for inclusion allowing equality.",
+      "clause": "same-level-inclusion",
+      "conclusion": "Lean returns an NN certificate for the same matrix, product and level. The implication gives the subset direction from ZVP to NN established at level zero in the two lemmas.",
+      "definitions": "The source compares the ZVP and NN inner approximations of the copositive cone. Lean expresses membership using the homogeneous certificates defining each approximation.",
+      "dependencies": "Section 6 refers back to Lemmas 4.8 and 4.16 for the direction. Theorems 3.1 and 3.5 give the membership conditions compared by the implication.",
+      "hypotheses": "The matrix is symmetric and has the source ZVP certificate at the chosen level. The positive ambient dimension hypotheses come from the two outer branches.",
+      "nonvacuity": "Each family includes a one-dimensional orthant. At level zero the scalar identity matrix has an input certificate given by the square of the coordinate.",
+      "quantifiers": "For each cone in either product family, Lean universally quantifies the nonnegative level and the real matrix on its ambient coordinates, then imposes symmetry.",
+      "scope_and_credit": "Mitsuhiro Nishijima and Kazuhide Nakata pose the general-level question on page 27. Their Section 5.1 conjecture compares NN and Burer–Dong doubly nonnegative cones.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty block list gives the orthant case. A Lorentz block with no spatial coordinates is a half-line. A zero-size matrix block contributes no ambient coordinates.",
+      "clause": "product-dimensions-and-coordinates",
+      "conclusion": "The final conjunction requires comparison on every orthant and Lorentz product and on every orthant and positive semidefinite product, each with its own coordinate data.",
+      "definitions": "A Lorentz block has one time coordinate and a prescribed number of spatial coordinates. A semidefinite block uses the upper-triangle coordinates of a symmetric matrix with off-diagonal scaling.",
+      "dependencies": "Examples 2.2 through 2.4 supply the factor models. Section 4 uses their products, and Section 3.1 requires a nonzero weight. Lean defines the semidefinite index type above the final guard.",
+      "hypotheses": "Each branch requires positive ambient dimension. On the Lorentz branch this is equivalent to existence of an orthant or time coordinate. On the semidefinite branch it is equivalent to existence of an orthant or diagonal coordinate.",
+      "nonvacuity": "The guards hold for a one-dimensional orthant, a product with a two-dimensional Lorentz block and a product with a size-two matrix block, so both families have positive-dimensional instances.",
+      "quantifiers": "Each branch quantifies an orthant dimension, a finite block count and a size function on the blocks. The level quantifier applies separately to the two products.",
+      "scope_and_credit": "These are the two product families Nishijima and Nakata discuss in the general-level question. Their treatment chooses the identity weight on the products.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the spatial coordinate set is empty, its sum vanishes and the block quadratic is the square of the time coordinate. With no blocks the linear generators and identity weight come from the orthant alone.",
+      "clause": "lorentz-generators",
+      "conclusion": "The branch passes the exact linear and quadratic generators and their degree assignments to the ZVP comparison, and uses the paper Jordan square for the NN side.",
+      "definitions": "The linear generators are the orthant and time coordinates and their aggregate sum. Each block quadratic is its time coordinate squared minus the sum of spatial coordinate squares.",
+      "dependencies": "Equation (4.1) supplies this semialgebraic presentation, including the redundant linear generator. Example 2.3 supplies the Jordan square on each block.",
+      "hypotheses": "The model has one time coordinate and a finite spatial index for each Lorentz block. The orthant coordinates have a separate finite index.",
+      "nonvacuity": "A positive orthant coordinate, or a positive Lorentz time coordinate with zero spatial vector, gives a nonzero product-cone vector with positive weight.",
+      "quantifiers": "The generator index ranges over every orthant coordinate, every time coordinate, every block quadratic and the one additional identity weight.",
+      "scope_and_credit": "This is the Lorentz representation chosen by Nishijima and Nakata to specialize the construction of Zuluaga, Vera and Peña. The ZVP hierarchy depends on that choice of presentation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty principal minor is the constant one. The size-one minors are the diagonal entries. A zero-size block contributes only the degree-zero constant generator and a zero trace.",
+      "clause": "semidefinite-generators",
+      "conclusion": "The branch uses all principal minors and orthant coordinates with the aggregate identity generator for ZVP, and the vectorization of each block matrix square for NN.",
+      "definitions": "The same subset selects rows and columns of the symmetric matrix recovered by inverse vectorization. Its principal minor has degree equal to subset size. The aggregate weight adds the orthant coordinates and the block traces.",
+      "dependencies": "Equation (4.7) gives the principal-minor presentation. A separate block trace generator would be the sum of its degree-one principal minors. Expanding this sum in any generator product preserves the degree and the generated certificates.",
+      "hypotheses": "The vectorized coordinates scale off-diagonal matrix entries by the square root of two. The product has positive total dimension, and its nonzero Jordan identity supplies the weight.",
+      "nonvacuity": "An identity matrix in a positive-size block, with other blocks and orthant coordinates zero, is a nonzero product-cone vector with positive weight.",
+      "quantifiers": "The orthant generator ranges over each orthant coordinate, and each matrix block ranges over every subset of its finite matrix index, including the empty subset.",
+      "scope_and_credit": "Nishijima and Nakata give the symmetric vectorization and principal-minor presentation for the semidefinite branch. The target includes all minor sizes as required for general levels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty generator sequence contributes the constant one. The empty finite sum represents zero, which is in the source generating set at any level using a zero factor and repetitions of the degree-one weight.",
+      "clause": "zvp-certificate",
+      "conclusion": "The witness gives equality with the finite certificate at every real input, realizing the polynomial membership in the ZVP cone defined in Theorem 3.1.",
+      "definitions": "Lean represents homogeneous polynomials by finite monomial supports of the assigned total degree. The finite sum equals the source convex-hull presentation because nonnegative coefficients can be absorbed by rescaling the square factors.",
+      "dependencies": "Theorem 3.1 gives the degree budget, weighting and quadratic form. Rescaling the square factors by the square root of the number of terms expresses a nonempty finite sum as a convex combination.",
+      "hypotheses": "Twice the degree of each unsquared factor plus the sum of generator degrees equals the level plus two. The identity weight raised to that level multiplies the original quadratic form.",
+      "nonvacuity": "In every allowed product and at each level, the outer product of the nonzero Jordan identity with itself has a certificate. Use the constant factor one and repeat the weight generator as many times as the level plus two.",
+      "quantifiers": "For each level and symmetric matrix, the input witness has finitely many terms. Each term independently chooses a degree, generator sequence and real homogeneous factor.",
+      "scope_and_credit": "Nishijima and Nakata cite Proposition 17 of Zuluaga, Vera and Peña for this certificate and choose the Jordan identity as its weight on their two product families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At level zero the norm power is one and the certificate is a quartic sum of squares of quadratic factors. The empty sum gives the zero certificate, which belongs to the source convex hull.",
+      "clause": "nn-certificate",
+      "conclusion": "Every term has degree twice the degree of its unsquared factor. Each factor has degree two more than the level, giving the total degree in Theorem 3.5. Rescaling yields the convex-hull form.",
+      "definitions": "The NN polynomial evaluates the quadratic form at the Jordan square and multiplies it by the squared Euclidean norm raised to the level. The square acts on the factors as specified by the product model.",
+      "dependencies": "Theorem 3.5 supplies the exact norm weight, Jordan-square pullback and SOS degree. The companion branch fragments give the two product squares, and the shared homogeneous predicate supplies the real polynomial functions.",
+      "hypotheses": "Each unsquared factor has total degree equal to the level plus two. The matrix and the level agree with those of the given ZVP certificate.",
+      "nonvacuity": "Both families admit a one-dimensional orthant. At level zero the scalar identity makes the NN polynomial the square of the quadratic coordinate monomial and gives a nonzero certified member.",
+      "quantifiers": "The conclusion supplies a finite family of real homogeneous square factors for the chosen product, level and matrix. Its identity holds at every real ambient input.",
+      "scope_and_credit": "The NN hierarchy is due to Nishijima and Nakata, as their Theorem 3.5 attributes to Theorem 3.3 of their earlier paper. It is used here at the same level as the ZVP certificate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0652d807ad32a276aa51293a615c557aad1a4f70fb360aeea500775d7b5eaf37",
+  "repository": "lean4human/L4H-20261210-221248-476B-InclusionAtEveryApproximationLevel",
+  "reviewer_operation": "site-review-9Tjwi5dLuGq07PIDH1nt07mNnAiYqOR3YO3l_nh7bKs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Section 6 question on page 27 refers to Lemmas 4.8 and 4.16 for the inclusion direction and to the two hierarchies in the same paragraph. I checked both cone families, the identity choice for the ZVP weight, the generator lists, natural-number levels, matrix symmetry, all certificate degree conditions and the Jordan-square pullback. The frozen proposition requires the weak inclusion component at every common level. The paper proves strictness at level zero under the dimensions specified in the lemmas and asks separate questions about the Burer–Dong cone.",
+  "source_digest": "f45f0a0e1d561bb7439b13b3e5cdd92e82004675b5007682bc4e744c4c1b95f8",
+  "target_id": "proposition"
+}

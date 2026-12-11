@@ -24,6 +24,30 @@
           "value": "一般层级的包含关系可以确定这两种共正锥内近似在两类直积锥上每一对应层级的相对强弱。"
         }
       },
+      "review": {
+        "boundary_cases": "Level zero, empty products, repeated generators, one-dimensional Lorentz blocks and empty minors are included. Zero-size matrix blocks contribute only a constant generator, and positive ambient dimension ensures a nonzero identity weight.",
+        "correspondence": {
+          "conclusion": "For the same product, level and matrix, require an NN homogeneous sum-of-squares certificate, giving inclusion from the ZVP inner approximation into the NN inner approximation.",
+          "correspondence": "Lean identifies real polynomial functions by equality on their full coordinate space. Finite sums and the source convex hulls agree by rescaling real square factors, including for the zero certificate.",
+          "definitions": "The two product coordinate models, fixed generators, identity weight, homogeneous certificates and Jordan squares specialize Theorems 3.1 and 3.5 to the representations used in Section 4.",
+          "hypotheses": "Quantify both product families at positive total ambient dimension, every nonnegative level and every symmetric real matrix. Assume a ZVP certificate at the chosen level.",
+          "reviewer": "site-review-9Tjwi5dLuGq07PIDH1nt07mNnAiYqOR3YO3l_nh7bKs",
+          "scope": "The target formalizes the weak inclusion component asked about in Section 6. The preceding strictness at level zero has further dimension conditions. The NN and BD dual-cone comparison is Conjecture 5.1.",
+          "source_statement": "The second paragraph of Section 6 on page 27 of the fixed arXiv version asks whether the inclusion from the zeroth-level comparison also holds at a general level."
+        },
+        "dependencies": "The paper dependencies are Section 2, Theorems 3.1 and 3.5, equations (4.1) and (4.7), and Lemmas 4.8 and 4.16. The frozen Lean file imports Mathlib and defines one closed proposition.",
+        "domains": "Both branches use finite real coordinate spaces with symmetric matrices indexed by the ambient coordinates. The first uses orthant and Lorentz coordinates and the second uses orthant and isometric symmetric-matrix coordinates.",
+        "evidence": {
+          "audit_sha256": "d2c486e24b752cfd6df9b4bc1e1d5017bd01c6fdd3a80622eefebf3da6568df5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0652d807ad32a276aa51293a615c557aad1a4f70fb360aeea500775d7b5eaf37"
+        },
+        "nonvacuity": "Both product families admit positive-dimensional instances. At each level in every permitted product the outer product of the Jordan identity with itself satisfies the ZVP hypothesis by repeating the weight generator.",
+        "preparer": "site-publication-ec1323e492e8c0856945fb3418273e98e28c01fa",
+        "reviewer": "site-review-9Tjwi5dLuGq07PIDH1nt07mNnAiYqOR3YO3l_nh7bKs",
+        "source_sha256": "f45f0a0e1d561bb7439b13b3e5cdd92e82004675b5007682bc4e744c4c1b95f8",
+        "target_digest": "768d92233dbc459ff93836e46821b9163595d0616b137cf5fb490a69b1ddaee7"
+      },
       "source": {
         "authors": [
           "Mitsuhiro Nishijima",
@@ -35,7 +59,7 @@
         "revision": "ec1323e492e8c0856945fb3418273e98e28c01fa",
         "sha256": "f45f0a0e1d561bb7439b13b3e5cdd92e82004675b5007682bc4e744c4c1b95f8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "768d92233dbc459ff93836e46821b9163595d0616b137cf5fb490a69b1ddaee7"
     }
   }
